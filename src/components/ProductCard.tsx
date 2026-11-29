@@ -26,7 +26,7 @@ const ProductCard = ({ product, showActions = false }: ProductCardProps) => {
   const outOfStock = product.stock !== undefined && product.stock <= 0;
 
   const handleAddToCart = async (e: MouseEvent) => {
-    // Poora card Link hai, isliye button click se page navigate na ho
+ 
     e.preventDefault();
     e.stopPropagation();
     if (busy || outOfStock) return;
@@ -38,10 +38,17 @@ const ProductCard = ({ product, showActions = false }: ProductCardProps) => {
     }
   };
 
-  const handleShopNow = (e: MouseEvent) => {
+  const handleBuyNow = async (e: MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    navigate(`/product/${product.id}`);
+    if (busy || outOfStock) return;
+    setBusy(true);
+    try {
+      const added = await addToCart(product.id, 1);
+      if (added) navigate("/checkout");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -106,8 +113,14 @@ const ProductCard = ({ product, showActions = false }: ProductCardProps) => {
               <ShoppingCart className="w-4 h-4" />
               {outOfStock ? "Out of Stock" : busy ? "Adding..." : "Add to Cart"}
             </Button>
-            <Button variant="outline" size="sm" className="w-full gap-2" onClick={handleShopNow}>
-              Shop Now <ArrowRight className="w-4 h-4" />
+ <Button
+              variant="outline"
+              size="sm"
+              className="w-full gap-2"
+              disabled={busy || outOfStock}
+              onClick={handleBuyNow}
+            >
+              Buy Now <ArrowRight className="w-4 h-4" />
             </Button>
           </div>
         )}
