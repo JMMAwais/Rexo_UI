@@ -75,7 +75,7 @@ const ProductScrollRow = ({
               ? Array.from({ length: 5 }).map((_, i) => <SkeletonCard key={i} />)
               : products.map((p) => (
                   // <div key={p.id} className="min-w-[220px] max-w-[260px] flex-shrink-0 snap-start">
-                    <div key={p.id} className="w-[240px] flex-shrink-0 snap-start">
+                    <div key={p.id} className="w-[240px] flex-shrink-0 snap-start flex">
                       <ProductCard product={p} showActions />
                   </div>
                 ))}

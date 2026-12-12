@@ -54,7 +54,7 @@ const ProductCard = ({ product, showActions = false }: ProductCardProps) => {
   return (
     <Link
       to={`/product/${product.id}`}
-      className="group block bg-card rounded-lg overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1"
+      className="group flex flex-col h-full bg-card rounded-lg overflow-hidden shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1"
     >
       <div className="relative aspect-square overflow-hidden bg-secondary">
         <img
@@ -83,9 +83,9 @@ const ProductCard = ({ product, showActions = false }: ProductCardProps) => {
           <Heart className={`w-4 h-4 ${liked ? "fill-destructive text-destructive" : "text-muted-foreground"}`} />
         </button>
       </div>
-      <div className="p-3">
+      <div className="p-3 flex flex-col flex-1">
         <p className="text-xs text-muted-foreground mb-1">{product.seller.name}</p>
-        <h3 className="text-sm font-medium text-foreground line-clamp-2 leading-tight mb-2 font-body">
+        <h3 className="text-sm font-medium text-foreground line-clamp-2 leading-tight min-h-[2.5em] mb-2 font-body">
           {product.name}
         </h3>
         <div className="flex items-center gap-1 mb-2">
@@ -103,7 +103,7 @@ const ProductCard = ({ product, showActions = false }: ProductCardProps) => {
         </div>
 
         {showActions && (
-          <div className="mt-3 space-y-2">
+       <div className="mt-auto pt-3 space-y-2">
             <Button
               size="sm"
               className="w-full gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
@@ -113,7 +113,7 @@ const ProductCard = ({ product, showActions = false }: ProductCardProps) => {
               <ShoppingCart className="w-4 h-4" />
               {outOfStock ? "Out of Stock" : busy ? "Adding..." : "Add to Cart"}
             </Button>
- <Button
+            <Button
               variant="outline"
               size="sm"
               className="w-full gap-2"

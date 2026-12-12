@@ -37,7 +37,7 @@ const FeaturedProducts = () => {
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {products.map((p) => (
-            <div key={p.id} className="min-w-[220px] max-w-[260px] flex-shrink-0 snap-start">
+            <div key={p.id} className="min-w-[220px] max-w-[260px] flex-shrink-0 snap-start flex">
               <ProductCard product={p} showActions />
             </div>
           ))}
